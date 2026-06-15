@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>École Primaire Al-Amal – Touba</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+    :root{
+      --blue:#1A4A8A;--blue-light:#E8F0FB;--blue-mid:#2E6DB4;
+      --green:#2E7D52;--green-light:#E8F5EE;
+      --gold:#D4A017;--dark:#0D1B2A;--cream:#F8FAFC;
+      --white:#FFFFFF;--text:#1A2B3C;--muted:#5A7A9A;
+      --border:#D0DFF0;
+    }
+    html{scroll-behavior:smooth}
+    body{font-family:'Inter',sans-serif;background:var(--cream);color:var(--text)}
+
+    /* NAV */
+    nav{position:fixed;top:0;left:0;right:0;z-index:100;background:var(--blue);display:flex;align-items:center;justify-content:space-between;padding:0 5%;height:68px;box-shadow:0 2px 12px rgba(0,0,0,0.15)}
+    .nav-logo{display:flex;align-items:center;gap:0.75rem}
+    .nav-logo-icon{width:42px;height:42px;background:var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:1.3rem}
+    .nav-logo-text{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;line-height:1.2}
+    .nav-logo-text small{display:block;font-family:'Inter',sans-serif;font-size:0.65rem;color:rgba(255,255,255,0.7);font-weight:400;letter-spacing:0.1em;text-transform:uppercase}
+    .nav-links{display:flex;gap:1.75rem;list-style:none}
+    .nav-links a{color:rgba(255,255,255,0.85);text-decoration:none;font-size:0.875rem;letter-spacing:0.05em;transition:color .2s}
+    .nav-links a:hover{color:var(--gold)}
+    .nav-cta{background:var(--gold);color:var(--dark);padding:0.5rem 1.25rem;border-radius:3px;font-size:0.85rem;font-weight:600;text-decoration:none;transition:opacity .2s}
+    .nav-cta:hover{opacity:0.9}
+
+    /* HERO */
+    #hero{min-height:100vh;background:linear-gradient(135deg,#0D1B2A 0%,#1A4A8A 60%,#2E6DB4 100%);display:flex;align-items:center;padding:6rem 5% 4rem;position:relative;overflow:hidden}
+    #hero::before{content:'';position:absolute;inset:0;background:url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Crect x='0' y='0' width='40' height='40'/%3E%3Crect x='40' y='40' width='40' height='40'/%3E%3C/g%3E%3C/svg%3E")}
+    .hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;position:relative;z-index:1}
+    .hero-badge{display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);padding:0.4rem 1rem;border-radius:20px;font-size:0.75rem;color:rgba(255,255,255,0.9);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:1.5rem}
+    .hero-title{font-family:'Playfair Display',serif;font-size:clamp(2.2rem,4vw,3.5rem);color:#fff;line-height:1.15;margin-bottom:1.25rem}
+    .hero-title em{color:var(--gold);font-style:normal}
+    .hero-sub{color:rgba(255,255,255,0.75);font-size:1rem;line-height:1.8;margin-bottom:2rem;font-weight:300}
+    .hero-btns{display:flex;gap:1rem;flex-wrap:wrap}
+    .btn-gold{background:var(--gold);color:var(--dark);padding:0.8rem 1.8rem;text-decoration:none;font-weight:600;border-radius:3px;font-size:0.9rem;transition:transform .2s}
+    .btn-gold:hover{transform:translateY(-2px)}
+    .btn-outline-white{border:1px solid rgba(255,255,255,0.5);color:#fff;padding:0.8rem 1.8rem;text-decoration:none;border-radius:3px;font-size:0.9rem;transition:all .2s}
+    .btn-outline-white:hover{border-color:#fff;background:rgba(255,255,255,0.1)}
+    .hero-stats{display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:2rem}
+    .hero-stat{background:rgba(255,255,255,0.08);border:1px solid rgba(255,255,255,0.15);border-radius:8px;padding:1.25rem;text-align:center}
+    .hero-stat span{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);line-height:1}
+    .hero-stat p{font-size:0.75rem;color:rgba(255,255,255,0.7);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.3rem}
+    .hero-card{background:rgba(255,255,255,0.06);border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:2rem;backdrop-filter:blur(10px)}
+    .hero-card h3{font-family:'Playfair Display',serif;color:#fff;font-size:1.1rem;margin-bottom:1.25rem;padding-bottom:0.75rem;border-bottom:1px solid rgba(255,255,255,0.15)}
+    .annonce-item{display:flex;align-items:flex-start;gap:0.75rem;padding:0.75rem 0;border-bottom:1px solid rgba(255,255,255,0.08)}
+    .annonce-item:last-child{border-bottom:none;padding-bottom:0}
+    .annonce-dot{width:8px;height:8px;border-radius:50%;background:var(--gold);margin-top:0.35rem;flex-shrink:0}
+    .annonce-item p{font-size:0.85rem;color:rgba(255,255,255,0.8);line-height:1.5}
+    .annonce-item small{font-size:0.7rem;color:rgba(255,255,255,0.4);display:block;margin-top:0.2rem}
+
+    /* SECTIONS */
+    section{padding:6rem 5%}
+    .section-inner{max-width:1100px;margin:0 auto}
+    .section-label{font-size:0.7rem;letter-spacing:0.25em;text-transform:uppercase;color:var(--blue-mid);font-weight:600;margin-bottom:0.6rem}
+    .section-title{font-family:'Playfair Display',serif;font-size:clamp(1.8rem,3.5vw,2.6rem);color:var(--dark);line-height:1.2;margin-bottom:1rem}
+    .section-desc{color:var(--muted);font-size:0.95rem;line-height:1.8;max-width:560px}
+    .section-header{display:flex;justify-content:space-between;align-items:flex-end;margin-bottom:3rem;flex-wrap:wrap;gap:1rem}
+
+    /* À PROPOS */
+    #apropos{background:var(--white)}
+    .apropos-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+    .apropos-visual{position:relative}
+    .apropos-img-main{aspect-ratio:4/3;background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:5rem}
+    .apropos-badge{position:absolute;bottom:-1.5rem;right:-1.5rem;background:var(--gold);color:var(--dark);padding:1.25rem;border-radius:8px;text-align:center;font-weight:700;font-family:'Playfair Display',serif}
+    .apropos-badge span{display:block;font-size:2rem;line-height:1}
+    .apropos-badge p{font-size:0.7rem;text-transform:uppercase;letter-spacing:0.08em;margin-top:0.2rem}
+    .values-list{margin-top:2rem;display:flex;flex-direction:column;gap:1rem}
+    .value-item{display:flex;align-items:flex-start;gap:1rem}
+    .value-icon{width:40px;height:40px;background:var(--blue-light);border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+    .value-item h4{font-size:0.9rem;font-weight:600;color:var(--dark);margin-bottom:0.2rem}
+    .value-item p{font-size:0.82rem;color:var(--muted);line-height:1.5}
+
+    /* NIVEAUX */
+    #niveaux{background:var(--cream)}
+    .niveaux-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .niveau-card{background:var(--white);border-radius:8px;overflow:hidden;border:1px solid var(--border);transition:transform .2s,box-shadow .2s}
+    .niveau-card:hover{transform:translateY(-4px);box-shadow:0 8px 24px rgba(26,74,138,0.12)}
+    .niveau-header{padding:1.5rem;display:flex;align-items:center;gap:1rem}
+    .niveau-icon{width:50px;height:50px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+    .niveau-header h3{font-family:'Playfair Display',serif;font-size:1.1rem;color:var(--dark)}
+    .niveau-header p{font-size:0.78rem;color:var(--muted);margin-top:0.15rem}
+    .niveau-body{padding:0 1.5rem 1.5rem}
+    .matieres-list{list-style:none;display:flex;flex-direction:column;gap:0.5rem}
+    .matieres-list li{font-size:0.82rem;color:var(--muted);display:flex;align-items:center;gap:0.5rem}
+    .matieres-list li::before{content:'';width:6px;height:6px;border-radius:50%;background:var(--blue-mid);flex-shrink:0}
+    .niveau-footer{padding:1rem 1.5rem;background:var(--blue-light);display:flex;justify-content:space-between;align-items:center}
+    .niveau-footer span{font-size:0.78rem;color:var(--blue-mid);font-weight:500}
+
+    /* GALERIE */
+    #galerie{background:var(--dark);padding:6rem 5%}
+    #galerie .section-title{color:#fff}
+    #galerie .section-label{color:var(--gold)}
+    .galerie-grid{display:grid;grid-template-columns:repeat(4,1fr);grid-template-rows:220px 220px;gap:0.75rem;margin-top:2.5rem}
+    .gal-item{border-radius:6px;display:flex;align-items:center;justify-content:center;font-size:3rem;position:relative;overflow:hidden;cursor:pointer}
+    .gal-item:first-child{grid-column:span 2;grid-row:span 2;font-size:5rem}
+    .gal-item:nth-child(4){grid-column:span 2}
+    .gal-overlay{position:absolute;inset:0;background:rgba(13,27,42,0);display:flex;align-items:flex-end;padding:1rem;transition:background .3s}
+    .gal-item:hover .gal-overlay{background:rgba(13,27,42,0.6)}
+    .gal-caption{color:#fff;font-size:0.8rem;font-weight:500;opacity:0;transform:translateY(8px);transition:all .3s}
+    .gal-item:hover .gal-caption{opacity:1;transform:translateY(0)}
+    .g1{background:linear-gradient(135deg,#1A4A8A,#2E6DB4)}
+    .g2{background:linear-gradient(135deg,#1B4A2A,#2E7D52)}
+    .g3{background:linear-gradient(135deg,#4A1A1A,#8B3A3A)}
+    .g4{background:linear-gradient(135deg,#2A2A1A,#7A6A1A)}
+    .g5{background:linear-gradient(135deg,#1A2A4A,#3A5A8A)}
+    .g6{background:linear-gradient(135deg,#3A1A4A,#7A3A8A)}
+
+    /* ENSEIGNANTS */
+    #enseignants{background:var(--white)}
+    .enseignants-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.5rem}
+    .prof-card{background:var(--cream);border-radius:8px;overflow:hidden;text-align:center;border:1px solid var(--border);transition:transform .2s}
+    .prof-card:hover{transform:translateY(-4px)}
+    .prof-avatar{height:140px;display:flex;align-items:center;justify-content:center;font-size:3.5rem}
+    .prof-body{padding:1.25rem}
+    .prof-body h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:0.2rem}
+    .prof-body .prof-role{font-size:0.78rem;color:var(--blue-mid);font-weight:500;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.5rem}
+    .prof-body p{font-size:0.8rem;color:var(--muted);line-height:1.5}
+    .pa1{background:linear-gradient(135deg,#E8F0FB,#C5D8F5)}
+    .pa2{background:linear-gradient(135deg,#E8F5EE,#C5E8D5)}
+    .pa3{background:linear-gradient(135deg,#FBF0E8,#F5D8C5)}
+    .pa4{background:linear-gradient(135deg,#F0E8FB,#D8C5F5)}
+
+    /* ACTUALITÉS */
+    #actualites{background:var(--cream)}
+    .actu-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem}
+    .actu-card{background:var(--white);border-radius:8px;overflow:hidden;border:1px solid var(--border);transition:transform .2s}
+    .actu-card:hover{transform:translateY(-4px)}
+    .actu-img{height:180px;display:flex;align-items:center;justify-content:center;font-size:3rem}
+    .ai1{background:linear-gradient(135deg,#E8F0FB,#2E6DB4)}
+    .ai2{background:linear-gradient(135deg,#E8F5EE,#2E7D52)}
+    .ai3{background:linear-gradient(135deg,#FBF5E8,#D4A017)}
+    .actu-body{padding:1.25rem}
+    .actu-cat{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.12em;font-weight:600;color:var(--blue-mid);margin-bottom:0.5rem}
+    .actu-body h3{font-family:'Playfair Display',serif;font-size:1rem;color:var(--dark);margin-bottom:0.5rem;line-height:1.4}
+    .actu-body p{font-size:0.82rem;color:var(--muted);line-height:1.6;margin-bottom:0.75rem}
+    .actu-footer{display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;color:var(--muted)}
+    .actu-footer a{color:var(--blue-mid);text-decoration:none;font-weight:500}
+
+    /* INSCRIPTION */
+    #inscription{background:linear-gradient(135deg,var(--blue) 0%,var(--blue-mid) 100%);padding:6rem 5%}
+    .inscription-inner{max-width:800px;margin:0 auto;text-align:center}
+    #inscription .section-label{color:rgba(255,255,255,0.7)}
+    #inscription .section-title{color:#fff}
+    #inscription .section-desc{color:rgba(255,255,255,0.8);margin:0 auto 3rem}
+    .insc-form{display:grid;grid-template-columns:1fr 1fr;gap:1rem;text-align:left}
+    .insc-field{display:flex;flex-direction:column;gap:0.4rem}
+    .insc-field label{font-size:0.75rem;text-transform:uppercase;letter-spacing:0.1em;color:rgba(255,255,255,0.75);font-weight:500}
+    .insc-field input,.insc-field select{background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:#fff;padding:0.7rem 1rem;border-radius:4px;font-size:0.9rem;font-family:'Inter',sans-serif;outline:none;transition:border .2s}
+    .insc-field input::placeholder{color:rgba(255,255,255,0.45)}
+    .insc-field input:focus,.insc-field select:focus{border-color:rgba(255,255,255,0.7)}
+    .insc-field select option{background:var(--dark)}
+    .insc-full{grid-column:span 2}
+    .btn-gold-lg{background:var(--gold);color:var(--dark);border:none;padding:0.9rem 2.5rem;font-weight:700;font-size:1rem;border-radius:4px;cursor:pointer;font-family:'Inter',sans-serif;transition:transform .2s;letter-spacing:0.03em}
+    .btn-gold-lg:hover{transform:translateY(-2px)}
+    #insc-confirm{display:none;color:#fff;font-family:'Playfair Display',serif;font-size:1.1rem;margin-top:1rem}
+
+    /* CONTACT */
+    #contact{background:var(--white)}
+    .contact-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:3rem}
+    .contact-block h3{font-family:'Playfair Display',serif;font-size:1.2rem;color:var(--dark);margin-bottom:1rem;padding-bottom:0.75rem;border-bottom:2px solid var(--blue-light)}
+    .info-list{list-style:none;display:flex;flex-direction:column;gap:0.75rem}
+    .info-list li{display:flex;align-items:flex-start;gap:0.75rem;font-size:0.88rem;color:var(--muted);line-height:1.5}
+    .info-list li strong{color:var(--text);font-weight:500}
+    .horaire-row{display:flex;justify-content:space-between;font-size:0.85rem;padding:0.4rem 0;border-bottom:1px solid var(--border);color:var(--muted)}
+    .horaire-row strong{color:var(--text)}
+    .map-box{height:160px;background:var(--blue-light);border-radius:6px;display:flex;align-items:center;justify-content:center;color:var(--blue-mid);font-size:0.85rem;border:1px solid var(--border);text-align:center;line-height:1.6;margin-top:1rem}
+
+    /* FOOTER */
+    footer{background:var(--dark);color:#4A6A8A;padding:3rem 5%;text-align:center;font-size:0.8rem}
+    footer .footer-logo{font-family:'Playfair Display',serif;color:var(--gold);font-size:1.2rem;margin-bottom:0.5rem}
+    footer p{margin-top:0.4rem}
+    footer span{color:var(--gold)}
+
+    @media(max-width:768px){
+      .nav-links,.nav-cta{display:none}
+      .hero-inner,.apropos-grid,.contact-grid{grid-template-columns:1fr;gap:2rem}
+      .niveaux-grid,.enseignants-grid,.actu-grid{grid-template-columns:1fr}
+      .galerie-grid{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+      .gal-item:first-child{grid-column:span 2;grid-row:span 1}
+      .gal-item:nth-child(4){grid-column:span 1}
+      .insc-form{grid-template-columns:1fr}
+      .insc-full{grid-column:span 1}
+      .apropos-badge{position:static;margin-top:1rem;display:inline-block}
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">
+    <div class="nav-logo-icon">🏫</div>
+    <div class="nav-logo-text">
+      École Al-Amal
+      <small>Touba · Sénégal</small>
+    </div>
+  </div>
+  <ul class="nav-links">
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#niveaux">Niveaux</a></li>
+    <li><a href="#galerie">Galerie</a></li>
+    <li><a href="#enseignants">Enseignants</a></li>
+    <li><a href="#actualites">Actualités</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#inscription" class="nav-cta">S'inscrire</a>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-badge">🎓 Année scolaire 2024–2025</div>
+      <h1 class="hero-title">Former les <em>esprits</em> de demain à Touba</h1>
+      <p class="hero-sub">L'École Al-Amal offre un enseignement de qualité alliant excellence académique, valeurs islamiques et épanouissement personnel depuis 2005.</p>
+      <div class="hero-btns">
+        <a href="#inscription" class="btn-gold">S'inscrire maintenant</a>
+        <a href="#niveaux" class="btn-outline-white">Nos niveaux</a>
+      </div>
+      <div class="hero-stats">
+        <div class="hero-stat"><span>650+</span><p>Élèves</p></div>
+        <div class="hero-stat"><span>28</span><p>Enseignants</p></div>
+        <div class="hero-stat"><span>6</span><p>Niveaux</p></div>
+        <div class="hero-stat"><span>98%</span><p>Taux de réussite</p></div>
+      </div>
+    </div>
+    <div class="hero-card">
+      <h3>📢 Dernières annonces</h3>
+      <div class="annonce-item">
+        <div class="annonce-dot"></div>
+        <div>
+          <p>Inscriptions ouvertes pour l'année 2025–2026</p>
+          <small>15 juin 2025</small>
+        </div>
+      </div>
+      <div class="annonce-item">
+        <div class="annonce-dot"></div>
+        <div>
+          <p>Remise des bulletins du 2ème trimestre — salle polyvalente</p>
+          <small>10 juin 2025</small>
+        </div>
+      </div>
+      <div class="annonce-item">
+        <div class="annonce-dot"></div>
+        <div>
+          <p>Journée portes ouvertes : samedi 28 juin 2025</p>
+          <small>28 juin 2025</small>
+        </div>
+      </div>
+      <div class="annonce-item">
+        <div class="annonce-dot"></div>
+        <div>
+          <p>Concours de récitation du Coran — inter-écoles Touba</p>
+          <small>5 juillet 2025</small>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="section-inner">
+    <div class="apropos-grid">
+      <div class="apropos-visual">
+        <div class="apropos-img-main">🏫</div>
+        <div class="apropos-badge">
+          <span>20</span>
+          <p>ans d'excellence</p>
+        </div>
+      </div>
+      <div>
+        <p class="section-label">Notre établissement</p>
+        <h2 class="section-title">Une école enracinée dans les valeurs et l'excellence</h2>
+        <p class="section-desc">Fondée en 2005 à Touba, l'École Al-Amal (« L'Espoir ») a pour mission d'offrir à chaque enfant un enseignement bilingue de qualité, combinant le programme officiel sénégalais et l'enseignement islamique.</p>
+        <p class="section-desc" style="margin-top:1rem">Nos élèves bénéficient d'un cadre sécurisé, d'infrastructures modernes et d'une équipe pédagogique dévouée pour les accompagner vers leur plein potentiel.</p>
+        <div class="values-list">
+          <div class="value-item">
+            <div class="value-icon">📚</div>
+            <div><h4>Excellence académique</h4><p>Programme officiel MEN + renforcement en mathématiques et français</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🌿</div>
+            <div><h4>Valeurs islamiques</h4><p>Enseignement coranique, arabe et éducation morale intégrés au cursus</p></div>
+          </div>
+          <div class="value-item">
+            <div class="value-icon">🤝</div>
+            <div><h4>Vie communautaire</h4><p>Activités parascolaires, sport, culture et implication des parents</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NIVEAUX -->
+<section id="niveaux">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Organisation scolaire</p>
+        <h2 class="section-title">Nos niveaux d'enseignement</h2>
+      </div>
+      <p class="section-desc">De la maternelle au CM2, un parcours complet et structuré.</p>
+    </div>
+    <div class="niveaux-grid">
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#E8F0FB">🌱</div>
+          <div><h3>Maternelle</h3><p>3 – 5 ans</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Éveil sensoriel et motricité</li>
+            <li>Langage oral et graphisme</li>
+            <li>Comptines et chants</li>
+            <li>Initiation à l'arabe</li>
+            <li>Jeux éducatifs structurés</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>3 classes · 25 élèves/classe</span><span>🟢 Places disponibles</span></div>
+      </div>
+
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#E8F5EE">📖</div>
+          <div><h3>CI – CP</h3><p>6 – 7 ans</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Lecture et écriture</li>
+            <li>Calcul et numération</li>
+            <li>Découverte du monde</li>
+            <li>Coran et éducation islamique</li>
+            <li>Sport et activités manuelles</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>4 classes · 30 élèves/classe</span><span>🟢 Places disponibles</span></div>
+      </div>
+
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#FBF0E8">🔢</div>
+          <div><h3>CE1 – CE2</h3><p>8 – 9 ans</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Français et production écrite</li>
+            <li>Mathématiques avancées</li>
+            <li>Sciences et technologie</li>
+            <li>Histoire-Géographie Sénégal</li>
+            <li>Arabe et Coran</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>4 classes · 30 élèves/classe</span><span>🟡 Peu de places</span></div>
+      </div>
+
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#F0E8FB">🎯</div>
+          <div><h3>CM1 – CM2</h3><p>10 – 12 ans</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Préparation au CFEE</li>
+            <li>Rédaction et dissertations</li>
+            <li>Géométrie et fractions</li>
+            <li>Sciences naturelles</li>
+            <li>Initiation à l'informatique</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>4 classes · 30 élèves/classe</span><span>🔴 Complet</span></div>
+      </div>
+
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#E8FBFB">🕌</div>
+          <div><h3>Cours Coranique</h3><p>Tous âges</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Mémorisation du Coran (Hifz)</li>
+            <li>Tajwid et récitation</li>
+            <li>Langue arabe classique</li>
+            <li>Fiqh et Hadith</li>
+            <li>Calligraphie arabe</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>Matin et après-midi</span><span>🟢 Inscriptions ouvertes</span></div>
+      </div>
+
+      <div class="niveau-card">
+        <div class="niveau-header">
+          <div class="niveau-icon" style="background:#FBE8E8">💻</div>
+          <div><h3>Parascolaire</h3><p>Tous niveaux</p></div>
+        </div>
+        <div class="niveau-body">
+          <ul class="matieres-list">
+            <li>Club informatique</li>
+            <li>Atelier lecture et bibliothèque</li>
+            <li>Football et sports collectifs</li>
+            <li>Club théâtre et poésie</li>
+            <li>Soutien scolaire intensif</li>
+          </ul>
+        </div>
+        <div class="niveau-footer"><span>Mercredi et samedi</span><span>🟢 Ouvert à tous</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALERIE -->
+<section id="galerie">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Notre école en images</p>
+        <h2 class="section-title" style="color:#fff">Galerie photos</h2>
+      </div>
+      <p style="color:rgba(255,255,255,0.6);font-size:0.9rem;max-width:280px;line-height:1.7">Moments de vie, apprentissage et festivités à l'École Al-Amal.</p>
+    </div>
+    <div class="galerie-grid">
+      <div class="gal-item g1">🏫<div class="gal-overlay"><span class="gal-caption">Cour principale de l'école</span></div></div>
+      <div class="gal-item g2">📚<div class="gal-overlay"><span class="gal-caption">Salle de classe CE2</span></div></div>
+      <div class="gal-item g3">🎨<div class="gal-overlay"><span class="gal-caption">Atelier artistique</span></div></div>
+      <div class="gal-item g4">⚽<div class="gal-overlay"><span class="gal-caption">Tournoi inter-classes</span></div></div>
+      <div class="gal-item g5">🕌<div class="gal-overlay"><span class="gal-caption">Séance de récitation coranique</span></div></div>
+      <div class="gal-item g6">🎓<div class="gal-overlay"><span class="gal-caption">Cérémonie de remise des diplômes</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ENSEIGNANTS -->
+<section id="enseignants">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Notre équipe</p>
+        <h2 class="section-title">Des enseignants passionnés</h2>
+      </div>
+      <p class="section-desc">Une équipe qualifiée, formée et engagée pour la réussite de chaque élève.</p>
+    </div>
+    <div class="enseignants-grid">
+      <div class="prof-card">
+        <div class="prof-avatar pa1">👨‍🏫</div>
+        <div class="prof-body">
+          <h3>M. Ibrahima Diallo</h3>
+          <p class="prof-role">Directeur · CM2</p>
+          <p>Licencié en Sciences de l'Éducation, 18 ans d'expérience dans l'enseignement primaire.</p>
+        </div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-avatar pa2">👩‍🏫</div>
+        <div class="prof-body">
+          <h3>Mme Aïssatou Ndiaye</h3>
+          <p class="prof-role">Enseignante · CE1–CE2</p>
+          <p>Spécialisée en didactique du français et en pédagogie différenciée depuis 12 ans.</p>
+        </div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-avatar pa3">👨‍🏫</div>
+        <div class="prof-body">
+          <h3>M. Moussa Seck</h3>
+          <p class="prof-role">Maître Coranique</p>
+          <p>Hafiz du Coran, diplômé de l'Université islamique de Médine, 15 ans d'enseignement.</p>
+        </div>
+      </div>
+      <div class="prof-card">
+        <div class="prof-avatar pa4">👩‍🏫</div>
+        <div class="prof-body">
+          <h3>Mme Fatou Mbaye</h3>
+          <p class="prof-role">Enseignante · Maternelle</p>
+          <p>Éducatrice de la petite enfance, passionnée par l'éveil et le développement de l'enfant.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACTUALITÉS -->
+<section id="actualites">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Vie scolaire</p>
+        <h2 class="section-title">Actualités de l'école</h2>
+      </div>
+    </div>
+    <div class="actu-grid">
+      <div class="actu-card">
+        <div class="actu-img ai1">📝</div>
+        <div class="actu-body">
+          <p class="actu-cat">Inscriptions</p>
+          <h3>Inscriptions 2025–2026 ouvertes dès maintenant</h3>
+          <p>Les dossiers d'inscription pour la nouvelle année scolaire sont disponibles au secrétariat. Places limitées pour certains niveaux.</p>
+          <div class="actu-footer"><span>15 juin 2025</span><a href="#inscription">S'inscrire →</a></div>
+        </div>
+      </div>
+      <div class="actu-card">
+        <div class="actu-img ai2">🏆</div>
+        <div class="actu-body">
+          <p class="actu-cat">Résultats</p>
+          <h3>98% de réussite au CFEE 2024 pour nos CM2</h3>
+          <p>Nos élèves de CM2 ont brillé au Certificat de Fin d'Études Élémentaires avec un taux de réussite record cette année.</p>
+          <div class="actu-footer"><span>3 juin 2025</span><a href="#">Lire la suite →</a></div>
+        </div>
+      </div>
+      <div class="actu-card">
+        <div class="actu-img ai3">🎉</div>
+        <div class="actu-body">
+          <p class="actu-cat">Événement</p>
+          <h3>Journée portes ouvertes — 28 juin 2025</h3>
+          <p>Venez découvrir nos infrastructures, rencontrer l'équipe pédagogique et assister à des démonstrations des élèves.</p>
+          <div class="actu-footer"><span>28 juin 2025</span><a href="#">En savoir plus →</a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- INSCRIPTION -->
+<section id="inscription">
+  <div class="inscription-inner">
+    <p class="section-label">Rejoindre Al-Amal</p>
+    <h2 class="section-title">Formulaire d'inscription</h2>
+    <p class="section-desc">Remplissez ce formulaire pour préinscrire votre enfant. Notre secrétariat vous contactera sous 48h.</p>
+    <div class="insc-form">
+      <div class="insc-field"><label>Nom de l'élève</label><input type="text" id="nom_eleve" placeholder="Prénom et nom"></div>
+      <div class="insc-field"><label>Date de naissance</label><input type="date" id="ddn"></div>
+      <div class="insc-field"><label>Niveau souhaité</label>
+        <select id="niveau">
+          <option>Maternelle (3-5 ans)</option>
+          <option>CI (6 ans)</option>
+          <option>CP (7 ans)</option>
+          <option>CE1</option>
+          <option>CE2</option>
+          <option>CM1</option>
+          <option>CM2</option>
+          <option>Cours coranique</option>
+        </select>
+      </div>
+      <div class="insc-field"><label>Nom du parent / tuteur</label><input type="text" id="parent" placeholder="Votre nom complet"></div>
+      <div class="insc-field"><label>Téléphone</label><input type="tel" id="tel" placeholder="+221 XX XXX XX XX"></div>
+      <div class="insc-field"><label>Email (optionnel)</label><input type="email" id="email" placeholder="votre@email.com"></div>
+      <div class="insc-full" style="text-align:center;margin-top:0.5rem">
+        <button class="btn-gold-lg" onclick="inscrire()">Envoyer ma demande d'inscription →</button>
+        <p id="insc-confirm">✓ Demande reçue ! Notre secrétariat vous contactera dans les 48h.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-inner">
+    <div class="section-header">
+      <div>
+        <p class="section-label">Nous contacter</p>
+        <h2 class="section-title">Informations pratiques</h2>
+      </div>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-block">
+        <h3>Coordonnées</h3>
+        <ul class="info-list">
+          <li>📍 <div><strong>Adresse</strong><br>Quartier Darou Khoudoss, Touba, Sénégal</div></li>
+          <li>📞 <div><strong>Téléphone</strong><br>+221 33 962 XX XX<br>+221 77 XXX XX XX</div></li>
+          <li>✉️ <div><strong>Email</strong><br>contact@ecole-alamal-touba.sn</div></li>
+          <li>🌐 <div><strong>Site web</strong><br>www.ecole-alamal-touba.sn</div></li>
+        </ul>
+        <div class="map-box">📍<br>Darou Khoudoss, Touba<br><small>Région de Diourbel, Sénégal</small></div>
+      </div>
+
+      <div class="contact-block">
+        <h3>Horaires d'ouverture</h3>
+        <div class="horaire-row"><strong>Lundi – Vendredi</strong><span>08h00 – 17h00</span></div>
+        <div class="horaire-row"><strong>Samedi</strong><span>08h00 – 13h00</span></div>
+        <div class="horaire-row"><strong>Dimanche</strong><span>Fermé</span></div>
+        <div style="margin-top:1.5rem">
+          <p style="font-size:0.8rem;color:var(--muted);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.75rem">Secrétariat</p>
+          <div class="horaire-row"><strong>Lundi – Vendredi</strong><span>08h – 16h</span></div>
+          <div class="horaire-row"><strong>Samedi</strong><span>08h – 12h</span></div>
+        </div>
+        <div style="margin-top:1.5rem;background:var(--blue-light);padding:1rem;border-radius:6px">
+          <p style="font-size:0.82rem;color:var(--blue);line-height:1.6">ℹ️ Pendant les vacances scolaires, le secrétariat est ouvert uniquement le lundi et mercredi de 09h à 13h.</p>
+        </div>
+      </div>
+
+      <div class="contact-block">
+        <h3>Accès & transport</h3>
+        <ul class="info-list" style="margin-bottom:1.5rem">
+          <li>🚌 <div><strong>Transport scolaire</strong><br>Bus disponible depuis les quartiers Touba Mosquée, Gouye Mbind et Ndamatou</div></li>
+          <li>🅿️ <div><strong>Parking</strong><br>Parking gratuit disponible devant l'école</div></li>
+          <li>🏥 <div><strong>Infirmerie</strong><br>Infirmière présente tous les jours de 8h à 16h</div></li>
+        </ul>
+        <div style="background:var(--green-light);padding:1rem;border-radius:6px;border-left:3px solid var(--green)">
+          <p style="font-size:0.78rem;color:var(--green);font-weight:600;text-transform:uppercase;letter-spacing:0.08em;margin-bottom:0.3rem">📢 Journée portes ouvertes</p>
+          <p style="font-size:0.85rem;color:#1A4A2A;line-height:1.6">Samedi 28 juin 2025 de 09h à 16h. Entrée libre pour toutes les familles.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">École Al-Amal – Touba</div>
+  <p>Quartier Darou Khoudoss · Touba, Sénégal · <span>+221 33 962 XX XX</span></p>
+  <p style="margin-top:0.75rem">© 2025 <span>École Al-Amal</span> · Tous droits réservés · Projet académique L2 MOI</p>
+</footer>
+
+<script>
+  function inscrire() {
+    const nom = document.getElementById('nom_eleve').value.trim();
+    const parent = document.getElementById('parent').value.trim();
+    const tel = document.getElementById('tel').value.trim();
+    if (!nom || !parent || !tel) {
+      alert('Veuillez remplir les champs obligatoires : nom de l\'élève, parent et téléphone.');
+      return;
+    }
+    document.getElementById('insc-confirm').style.display = 'block';
+    const btn = document.querySelector('.btn-gold-lg');
+    btn.disabled = true;
+    btn.textContent = 'Demande envoyée ✓';
+    btn.style.opacity = '0.7';
+  }
+
+  window.addEventListener('scroll', () => {
+    const nav = document.querySelector('nav');
+    nav.style.boxShadow = window.scrollY > 60
+      ? '0 4px 20px rgba(0,0,0,0.25)'
+      : '0 2px 12px rgba(0,0,0,0.15)';
+  });
+</script>
+</body>
+</html>
